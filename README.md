@@ -1,3 +1,147 @@
+# OCR Bill Analyzer
+
+A sophisticated PDF bill and invoice analysis system that combines OCR (Optical Character Recognition) with Large Language Models (LLMs) to extract structured data from documents. This system provides both REST API and command-line interfaces for processing PDF files and extracting meaningful information.
+
+## Features
+
+- **PDF Processing**: Convert PDF files to high-resolution images (300 DPI) for optimal OCR results
+- **OCR Integration**: Extract text from images using EasyOCR
+- **LLM-Powered Analysis**: 
+  - **GROQ API**: Extract structured JSON data from OCR text
+  - **Gemini API**: Extract metadata and receipt information
+- **REST API**: FastAPI-based web service for file uploads and processing
+- **Multi-file Support**: Process multiple PDF files simultaneously
+- **Structured Storage**: Organized file management with timestamped directories
+- **JSON Comparison**: Compare extracted data for validation and consistency
+- **Comprehensive Logging**: Detailed logging for debugging and monitoring
+- **Error Handling**: Robust error handling with graceful fallbacks
+
+## Project Structure
+
+```
+Horizon17-bill-analyser-version_1/
+├── app/                          # Core application modules
+│   ├── __init__.py
+│   ├── pdf_processor.py         # PDF to image conversion
+│   ├── groq_api_v2.py          # GROQ LLM integration
+│   ├── gemini_metadata.py      # Gemini API integration
+│   └── compare_json.py         # JSON comparison utilities
+├── input/                       # File storage (created at runtime)
+│   ├── input_docs/             # Original PDF files
+│   └── processed/              # Extracted page images
+├── main.py                     # FastAPI application entry point
+├── setup_api_key.py           # API key configuration utility
+├── requirements.txt            # Python dependencies
+├── pyproject.toml             # Poetry configuration
+├── poetry.lock                # Locked dependencies
+├── test_*.py                  # Test files
+└── README.md                  # This file
+```
+
+## Installation
+
+### Prerequisites
+
+- Python 3.10 or higher
+- Poetry (recommended) or pip
+- API keys for GROQ and Gemini services
+
+### Option 1: Using Poetry (Recommended)
+
+1. **Install dependencies**
+   ```bash
+   poetry install
+   ```
+
+2. **Activate the virtual environment**
+   ```bash
+   poetry shell
+   ```
+
+### Option 2: Using pip
+
+1. **Create virtual environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Install system dependencies (for pdf2image):**
+   
+   **Windows:**
+   - Install poppler from: https://github.com/oschwartz10612/poppler-windows/releases/
+   - Add poppler to your PATH environment variable
+   
+   **macOS:**
+   ```bash
+   brew install poppler
+   ```
+   
+   **Linux (Ubuntu/Debian):**
+   ```bash
+   sudo apt-get install poppler-utils
+   ```
+
+### API Key Configuration
+
+This application uses the GROQ API and Gemini API for LLM text processing. You need to configure your API keys before using the system.
+
+1. **Get your API keys:**
+   - GROQ API: https://console.groq.com/keys
+   - Gemini API: https://aistudio.google.com/app/apikey
+
+2. **Configure the API keys:**
+   
+   **Option 1: Using config.env file (Recommended)**
+   - The application will automatically create a `config.env` file in the `app/` directory
+   - Edit `app/config.env` and replace the placeholder values with your actual API keys:
+     ```
+     GROQ_API_KEY=gsk_your_actual_groq_api_key_here
+     GEMINI_API_KEY=your_actual_gemini_api_key_here
+     ```
+   
+   **Option 2: Environment variable**
+   - Set the environment variables before running the application:
+     ```bash
+     # Windows
+     set GROQ_API_KEY=gsk_your_actual_groq_api_key_here
+     set GEMINI_API_KEY=your_actual_gemini_api_key_here
+     
+     # macOS/Linux
+     export GROQ_API_KEY=gsk_your_actual_groq_api_key_here
+     export GEMINI_API_KEY=your_actual_gemini_api_key_here
+     ```
+
+3. **Restart the application** after setting the API keys
+
+### Security Notes
+
+- Never commit your actual API keys to version control
+- The `config.env` file is automatically created and should be kept local
+- Consider using environment variables in production environments
+- Keep your API keys secure and don't share them publicly
+
+## Usage
+
+### Starting the Server
+
+```bash
+# Using Poetry
+poetry run uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Using Python directly
+python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The API will be available at `http://localhost:8000`
+
+### API Endpoints
+
 #### 1. Upload PDFs
 **POST** `/upload`
 
@@ -229,3 +373,4 @@ Check the `upload.log` file for detailed information about:
 - Consider processing large files in batches
 - Regularly clean up old processed folders if needed
 - Ensure stable internet connection for LLM API calls
+
