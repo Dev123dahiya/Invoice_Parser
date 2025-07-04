@@ -10,6 +10,7 @@ from app.groq_api_v2 import process_image, query_llm_groq
 import logging
 from app.gemini_metadata import extract_receipt_data
 from app.compare_json import compare_jsons
+from fastapi.middleware.cors import CORSMiddleware
 
 # Configure logging
 logging.basicConfig(
@@ -31,6 +32,15 @@ PROCESSED_DIR = Path("input/processed")
 # Ensure directories exist
 INPUT_DOCS_DIR.mkdir(parents=True, exist_ok=True)
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # You can restrict this later
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def root():
