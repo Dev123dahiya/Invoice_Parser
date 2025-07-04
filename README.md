@@ -19,7 +19,7 @@ A sophisticated PDF bill and invoice analysis system that combines OCR (Optical 
 ## Project Structure
 
 ```
-Horizon17-bill-analyser-version_1/
+Horizon17-bill-analyser/
 ├── app/                        # Core application modules
 │   ├── __init__.py
 │   ├── compare_json.py         # JSON comparison utilities
