@@ -20,22 +20,43 @@ A sophisticated PDF bill and invoice analysis system that combines OCR (Optical 
 
 ```
 Horizon17-bill-analyser-version_1/
-├── app/                          # Core application modules
+├── app/                        # Core application modules
 │   ├── __init__.py
-│   ├── pdf_processor.py         # PDF to image conversion
-│   ├── groq_api_v2.py          # GROQ LLM integration
+│   ├── compare_json.py         # JSON comparison utilities
+│   ├── config.env              # Environment config (API keys, paths)
 │   ├── gemini_metadata.py      # Gemini API integration
-│   └── compare_json.py         # JSON comparison utilities
-├── input/                       # File storage (created at runtime)
+│   ├── groq_api_v2.py          # GROQ LLM integration
+│   └── pdf_processor.py        # PDF to image conversion
+│
+├── assets/
+│   └── receipt-cutoff.svg      # SVG used in front-end or reports
+│
+├── css/
+│   └── style.css               # Front-end styling
+│
+├── input/                      # File storage (created at runtime)
 │   ├── input_docs/             # Original PDF files
-│   └── processed/              # Extracted page images
+│   └── processed/              # Extracted/converted images
+│
+├── js/
+│   └── script.js               # Front-end JavaScript
+│
+├── test/                       # Test files
+│   ├── test_api_key.py
+│   ├── test_import.py
+│   ├── test_system.py
+│   └── test_upload.py
+│
+├── .gitignore                  # Git ignore rules
+├── index.html                  # Front-end HTML page
 ├── main.py                     # FastAPI application entry point
-├── setup_api_key.py           # API key configuration utility
-├── requirements.txt            # Python dependencies
-├── pyproject.toml             # Poetry configuration
-├── poetry.lock                # Locked dependencies
-├── test_*.py                  # Test files
-└── README.md                  # This file
+├── poetry.lock                 # Poetry lock file
+├── pyproject.toml              # Poetry project configuration
+├── README.md                   # Project documentation
+├── requirements.txt            # pip requirements (if not using Poetry)
+├── setup_api_key.py            # API key configuration script
+└── upload.log                  # Upload logs (runtime generated)
+
 ```
 
 ## Installation
