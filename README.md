@@ -162,6 +162,28 @@ python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 The API will be available at `http://localhost:8000`
 The web interface will be available at `http://localhost:8000/ui`
 
+### Streamlit App (Recommended for Live Demo)
+
+Run locally:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Deploy on Streamlit Community Cloud:
+
+1. Push repo to GitHub
+2. In Streamlit Cloud, create app with main file: `streamlit_app.py`
+3. Add secret in app settings:
+
+```toml
+GROQ_API_KEY="gsk_your_actual_key"
+```
+
+4. Deploy and use the hosted app URL
+
+For Linux-based cloud build, this repo includes `packages.txt` with required system packages (`poppler-utils`, `libgl1`, `libglib2.0-0`).
+
 ### Live App Deployment (Render)
 
 This repo includes `Dockerfile`, `.dockerignore`, and `render.yaml` for one-click Render deployment.
