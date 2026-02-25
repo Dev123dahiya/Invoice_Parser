@@ -1,0 +1,11 @@
+﻿services:
+  - type: web
+    name: invoice-parser
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_AI_STUDIO
+        sync: false

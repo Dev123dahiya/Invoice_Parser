@@ -1,6 +1,8 @@
 const dropArea = document.getElementById("dropArea");
 const fileInput = document.getElementById("fileInput");
 const fileList = document.getElementById("fileList");
+const API_BASE_URL =
+  window.API_BASE_URL || `${window.location.protocol}//${window.location.host}`;
 
 // Handle click to select files
 dropArea.addEventListener("click", () => fileInput.click());
@@ -95,7 +97,7 @@ function uploadFile(file) {
     const progressBar = statusIndicator.querySelector(".progress");
 
     axios
-      .post("https://c844-122-185-40-182.ngrok-free.app/upload", formData, {
+      .post(`${API_BASE_URL}/upload`, formData, {
         headers: {
           accept: "application/json",
         },

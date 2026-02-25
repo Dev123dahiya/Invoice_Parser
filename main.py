@@ -11,6 +11,8 @@ import logging
 from app.gemini_metadata import extract_receipt_data
 from app.compare_json import compare_jsons
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 # Configure logging
 logging.basicConfig(
@@ -33,6 +35,10 @@ PROCESSED_DIR = Path("input/processed")
 INPUT_DOCS_DIR.mkdir(parents=True, exist_ok=True)
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
+app.mount("/css", StaticFiles(directory="css"), name="css")
+app.mount("/js", StaticFiles(directory="js"), name="js")
+app.mount("/assets", StaticFiles(directory="assets"), name="assets")
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -45,6 +51,10 @@ app.add_middleware(
 @app.get("/")
 async def root():
     return {"message": "OCR Input System is running"}
+
+@app.get("/ui")
+async def ui():
+    return FileResponse("index.html")
 
 @app.post("/upload")
 async def upload_pdfs(files: list[UploadFile] = File(...)):

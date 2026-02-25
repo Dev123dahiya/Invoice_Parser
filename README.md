@@ -160,6 +160,19 @@ python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 The API will be available at `http://localhost:8000`
+The web interface will be available at `http://localhost:8000/ui`
+
+### Live App Deployment (Render)
+
+This repo includes `Dockerfile`, `.dockerignore`, and `render.yaml` for one-click Render deployment.
+
+1. Push this repo to your GitHub account
+2. In Render, create a new Web Service from this repo
+3. Render will detect `render.yaml`
+4. Add environment variables:
+   - `GROQ_API_KEY`
+   - `GOOGLE_AI_STUDIO`
+5. Deploy and open `/ui` on your Render URL
 
 ### API Endpoints
 
